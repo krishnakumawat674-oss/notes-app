@@ -1,0 +1,114 @@
+# Notes — Full-Stack Learning Project
+
+A beginner-friendly **notes app** built with:
+
+- **Frontend:** React (Vite) + Tailwind CSS
+- **Backend:** Node.js + Express
+- **Database:** MongoDB (Atlas or local)
+- **Auth:** JWT + bcrypt
+
+You build this to learn how real apps are structured — not to copy-paste without understanding.
+
+---
+
+## Project structure
+
+```
+new-proejct/
+├── frontend/          # React UI (port 5173)
+├── backend/           # Express API (port 5000)
+│   └── src/
+│       ├── config/    # DB connection
+│       ├── models/    # User, Note schemas
+│       ├── routes/    # URL → controller mapping
+│       ├── controllers/
+│       ├── middleware/ # auth + errors
+│       └── server.js
+├── LEARNING.md        # Concepts + career tips
+└── API_TESTING.md     # How to test with Thunder Client / Postman
+```
+
+---
+
+## Setup (first time)
+
+### 1. Install dependencies
+
+```bash
+cd frontend
+npm install
+
+cd ../backend
+npm install
+```
+
+### 2. Configure environment
+
+Backend ships with `backend/.env` ready for learning:
+
+```env
+PORT=5000
+MONGODB_URI=memory
+JWT_SECRET=dev_notes_app_secret_change_in_production
+FRONTEND_ORIGIN=http://localhost:5173
+```
+
+`MONGODB_URI=memory` starts an in-memory database so you can code today without installing MongoDB. Data resets when the server stops.
+
+**Next level — MongoDB Atlas (cloud, free, persistent data):**
+
+1. Create a free cluster at [mongodb.com/atlas](https://www.mongodb.com/atlas)
+2. Create a database user + allow network access (`0.0.0.0/0` for learning)
+3. Copy the connection string into `backend/.env` as `MONGODB_URI`
+4. Replace `<password>` and add a DB name, e.g. `...mongodb.net/notesapp?...`
+
+Frontend API URL: `frontend/.env`
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+### 3. Run both servers
+
+Terminal 1:
+
+```bash
+cd backend
+npm run dev
+```
+
+Terminal 2:
+
+```bash
+cd frontend
+npm run dev
+```
+
+Open http://localhost:5173 — sign up, then create notes.
+
+---
+
+## What you can do
+
+- Sign up / log in
+- Create, read, update, delete **your** notes
+- JWT protects note routes (other users cannot see your notes)
+
+---
+
+## Git basics (practice these)
+
+```bash
+git status                 # what changed?
+git add .                  # stage files (do NOT stage .env)
+git commit -m "message"    # save a snapshot
+git log --oneline          # history
+```
+
+Concept: Git is a time machine for your code. Companies use it every day for review and collaboration.
+
+---
+
+## Interview talking points
+
+See [LEARNING.md](LEARNING.md) for concepts and how to explain this project in interviews.
