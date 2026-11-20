@@ -125,7 +125,11 @@ export default function NotesApp() {
       <div className="grid min-h-0 flex-1 grid-cols-1 md:grid-cols-[minmax(240px,320px)_1fr]">
         <aside className="max-h-[280px] overflow-auto border-b border-line bg-panel/70 p-4 md:max-h-none md:border-b-0 md:border-r">
           <div className="mb-4 flex items-center justify-between gap-3">
+            <div>
             <h2 className="font-display text-lg font-semibold tracking-tight">Your notes</h2>
+            <p className='text-sm text-muted'>{notes.length === 1 ? '1 note' : `${notes.length} notes`}</p>
+            </div>
+           
             <button
               type="button"
               onClick={startNew}
@@ -178,7 +182,7 @@ export default function NotesApp() {
               onChange={(e) => setDraft((d) => ({ ...d, content: e.target.value }))}
               placeholder="Write your note…"
               rows={16}
-            />
+              />
 
             <div className="flex flex-wrap gap-3">
               <button

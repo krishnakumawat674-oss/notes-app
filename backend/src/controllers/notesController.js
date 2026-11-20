@@ -40,6 +40,9 @@ async function createNote(req, res, next) {
       return res.status(400).json({ message: 'Title is required.' });
     }
 
+    if(!content || !content.trim()) {
+      return res.status(400).json({message : "Content is required"})
+    }
     const note = await Note.create({
       title: title.trim(),
       content: content ? content.trim() : '',
@@ -72,8 +75,12 @@ async function updateNote(req, res, next) {
     }
 
     if (content !== undefined) {
+      if(!content.trim()) {
+        return res.status(400).json({message : "Content cannot be empty"})
+      }
       note.content = content.trim();
     }
+
 
     await note.save();
     res.json({ note });
