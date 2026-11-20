@@ -13,6 +13,7 @@ export default function NotesApp() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [status, setStatus] = useState('');
+  const [search, setSearch] = useState('');
 
   useEffect(() => {
     let cancelled = false;
@@ -41,6 +42,11 @@ export default function NotesApp() {
       cancelled = true;
     };
   }, [token]);
+
+
+  const filteredNotes = notes.filter((note) => {
+    return note.title.toLowerCase().includes(search.toLowerCase())
+  })
 
   function selectNote(note) {
     setSelectedId(note._id);
@@ -113,6 +119,7 @@ export default function NotesApp() {
           <p className="font-display text-xl font-semibold tracking-tight text-accent-dark">Notes</p>
           <p className="text-sm text-muted">Signed in as {user?.name}</p>
         </div>
+      
         <button
           type="button"
           onClick={logout}
@@ -127,7 +134,7 @@ export default function NotesApp() {
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>
             <h2 className="font-display text-lg font-semibold tracking-tight">Your notes</h2>
-            <p className='text-sm text-muted'>{notes.length === 1 ? '1 note' : `${notes.length} notes`}</p>
+            <p className='text-sm text-muted'>{notes.length === 1 ? '1 note' : `${filteredNotes.length} notes`}</p>
             </div>
            
             <button
@@ -137,15 +144,21 @@ export default function NotesApp() {
             >
               New
             </button>
+            
           </div>
-
+          <div className='mb-4'>
+          <input type="text" className='border rounded-md border-line bg-transparent px-1.5 py-2 font-display text-sm tracking-tight text-ink outline-none transition focus:border-accent placeholder:text-muted' placeholder='Search notes' value={search} onChange={(e) => setSearch(e.target.value)}/>
+        </div>
+      {search && filteredNotes.length ===0 &&(
+        <p className='text-sm text-muted'>No matching notes.</p>
+      )}
           {loading && <p className="text-sm text-muted">Loading notes…</p>}
           {!loading && notes.length === 0 && (
             <p className="text-sm text-muted">No notes yet. Create your first one.</p>
           )}
 
           <ul className="grid gap-2">
-            {notes.map((note) => {
+            {filteredNotes.map((note) => {
               const active = note._id === selectedId;
               return (
                 <li key={note._id}>
