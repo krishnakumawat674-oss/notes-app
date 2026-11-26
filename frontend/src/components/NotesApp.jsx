@@ -134,7 +134,7 @@ export default function NotesApp() {
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>
             <h2 className="font-display text-lg font-semibold tracking-tight">Your notes</h2>
-            <p className='text-sm text-muted'>{notes.length === 1 ? '1 note' : `${filteredNotes.length} notes`}</p>
+            <p className='text-sm text-muted'>{filteredNotes.length === 1 ? '1 note' : `${filteredNotes.length} notes`}</p>
             </div>
            
             <button
@@ -173,6 +173,10 @@ export default function NotesApp() {
                   >
                     <span className="truncate font-semibold text-ink">{note.title || 'Untitled'}</span>
                     <span className="truncate text-sm text-muted">{note.content || 'Empty note'}</span>
+                    {note.updatedAt && (
+                      <span className='text-sm text-muted'>Updated at : {new Date(note.updatedAt).toLocaleDateString("en-US", {year:"numeric", month:"short", day:"numeric", hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:true, second:"2-digit"
+                      })}</span>
+                    )}
                   </button>
                 </li>
               );
@@ -194,7 +198,7 @@ export default function NotesApp() {
               value={draft.content}
               onChange={(e) => setDraft((d) => ({ ...d, content: e.target.value }))}
               placeholder="Write your note…"
-              rows={16}
+              rows={16} 
               />
 
             <div className="flex flex-wrap gap-3">

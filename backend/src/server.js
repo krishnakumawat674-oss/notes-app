@@ -6,6 +6,8 @@ const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const notesRoutes = require('./routes/notesRoutes');
 const errorHandler = require('./middleware/errorHandler');
+const path = require('path');
+
 
 /**
  * Entry point for the API.
@@ -22,6 +24,9 @@ app.use(
     origin: process.env.FRONTEND_ORIGIN || 'http://localhost:5173',
   })
 );
+
+// __dirname is backend/src, so go up one level to backend/public
+app.use("/public", express.static(path.join(__dirname, "..", "public")));
 
 app.use(express.json());
 
