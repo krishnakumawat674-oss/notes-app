@@ -9,6 +9,13 @@ A beginner-friendly **notes app** built with:
 
 You build this to learn how real apps are structured — not to copy-paste without understanding.
 
+## Live demo
+
+- App: https://notes-app-seven-beige.vercel.app/
+- API health: https://notes-app-api-aevo.onrender.com/api/health
+
+Note: the free Render API may sleep when idle; the first request can take about a minute.
+
 ---
 
 ## Project structure
