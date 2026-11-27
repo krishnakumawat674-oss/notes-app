@@ -112,3 +112,18 @@ Concept: Git is a time machine for your code. Companies use it every day for rev
 ## Interview talking points
 
 See [LEARNING.md](LEARNING.md) for concepts and how to explain this project in interviews.
+
+## About
+
+This is a full-stack Notes app where you can create, read, update, and delete personal notes after signing up or logging in.
+
+**Tech stack:** React (Vite + Tailwind) on the frontend, Express on the backend, and MongoDB with Mongoose for data. The backend uses routes, middleware, and controllers. The frontend has `AuthForm` for login/signup, `NotesApp` for the notes workspace, and `AuthContext` to store the user/token (token in `localStorage` and sent as `Authorization: Bearer ...`).
+
+**Auth:** Passwords are hashed with bcrypt. After login/signup, the API returns a JWT that includes the user id. Protected note routes verify that token before any CRUD.
+
+**What I learned:** Centralizing HTTP calls in `api.js` keeps the code cleaner. I write each API call once, then reuse it from components.
+
+**How to run:**
+1. In `backend`, set up `.env`, then run `npm run dev` (API on port 5000).
+2. In `frontend`, run `npm run dev` and open `http://localhost:5173`.
+3. CORS allows the frontend origin (`5173`) to call the backend.

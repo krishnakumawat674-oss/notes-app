@@ -46,6 +46,7 @@ export default function NotesApp() {
 
   const filteredNotes = notes.filter((note) => {
     return note.title.toLowerCase().includes(search.toLowerCase())
+     || note.content.toLowerCase().includes(search.toLowerCase())
   })
 
   function selectNote(note) {
