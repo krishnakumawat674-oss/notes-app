@@ -25,6 +25,10 @@ const noteSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
+    pinned : {
+      type : Boolean,
+      default: false
+    }
   },
   { timestamps: true }
 );

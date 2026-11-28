@@ -47,7 +47,11 @@ export default function NotesApp() {
   const filteredNotes = notes.filter((note) => {
     return note.title.toLowerCase().includes(search.toLowerCase())
      || note.content.toLowerCase().includes(search.toLowerCase())
-  })
+  }).sort((a,b) => {
+    if(a.pinned && !b.pinned) return -1; 
+    if(!a.pinned && b.pinned) return 1;
+    return 0;
+   } )
 
   function selectNote(note) {
     setSelectedId(note._id);
@@ -62,6 +66,20 @@ export default function NotesApp() {
     setStatus('');
     setError('');
   }
+
+   async function handlePin(id,note) {
+    setSaving(true)
+    setError('')
+    setStatus('')
+    try {
+      const data = await api.updateNote(token, id, {pinned : note.pinned === true ? false : true})
+      setNotes((prev) => prev.map(n => n._id === id ? data.note : n))
+      setStatus(data.note.pinned === true ? "Note Pinned" : "Note UnPinned")
+    } catch (err) {
+      setError(err.message)
+    } finally{
+      setSaving(false)
+    }  }
 
   async function handleSave(event) {
     event.preventDefault();
@@ -218,6 +236,18 @@ export default function NotesApp() {
                   className="border border-danger/35 px-5 py-2.5 font-medium text-danger transition hover:bg-danger/5 disabled:cursor-not-allowed disabled:opacity-60 hover:rounded-md"
                 >
                   Delete
+                </button>
+              )}
+              {selectedId && (
+                <button
+                type='button'
+                  onClick={() => handlePin(selectedId, notes.find(n => n._id === selectedId))}
+disabled={saving}
+
+className="border border-line bg-transparent px-5 py-2.5 font-medium
+ text-ink transition hover:bg-line hover:rounded-md"
+>
+                {notes.find(n => n._id === selectedId).pinned === true ? "Unpin" : "Pin"}
                 </button>
               )}
             </div>

@@ -19,9 +19,22 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Comma-separated origins, e.g. http://localhost:5173,https://your-app.vercel.app
+const allowedOrigins = (process.env.FRONTEND_ORIGIN || 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 app.use(
   cors({
-    origin: process.env.FRONTEND_ORIGIN || 'http://localhost:5173',
+    origin(origin, callback) {
+      // Non-browser clients (Postman) often send no Origin header
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error(`CORS blocked for origin: ${origin}`));
+      }
+    },
   })
 );
 

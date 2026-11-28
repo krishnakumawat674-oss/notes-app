@@ -60,7 +60,7 @@ async function createNote(req, res, next) {
  */
 async function updateNote(req, res, next) {
   try {
-    const { title, content } = req.body;
+    const { title, content,pinned } = req.body;
     const note = await Note.findOne({ _id: req.params.id, user: req.user.id });
 
     if (!note) {
@@ -79,6 +79,13 @@ async function updateNote(req, res, next) {
         return res.status(400).json({message : "Content cannot be empty"})
       }
       note.content = content.trim();
+    }
+
+    if(pinned !== undefined) {
+      if(typeof pinned !== 'boolean') {
+        return res.status(400).json({message : "Pinned must be a boolean"})
+      }
+      note.pinned = pinned;
     }
 
 
