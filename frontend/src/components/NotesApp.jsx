@@ -190,11 +190,27 @@ export default function NotesApp() {
                         : 'border-transparent hover:border-line hover:bg-panel/80'
                     }`}
                   >
-                    <span className="truncate font-semibold text-ink">{note.title || 'Untitled'}</span>
+                    <span className="flex min-w-0 items-center justify-between gap-2">
+                      <span className="truncate font-semibold text-ink">{note.title || 'Untitled'}</span>
+                      {note.pinned && (
+                        <span className="shrink-0 text-xs font-medium text-accent-dark">
+                          Pinned
+                        </span>
+                      )}
+                    </span>
                     <span className="truncate text-sm text-muted">{note.content || 'Empty note'}</span>
                     {note.updatedAt && (
-                      <span className='text-sm text-muted'>Updated at : {new Date(note.updatedAt).toLocaleDateString("en-US", {year:"numeric", month:"short", day:"numeric", hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:true, second:"2-digit"
-                      })}</span>
+                      <span className="text-xs text-muted">
+                        Updated{' '}
+                        {new Date(note.updatedAt).toLocaleDateString('en-US', {
+                          year: 'numeric',
+                          month: 'short',
+                          day: 'numeric',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                          hour12: true,
+                        })}
+                      </span>
                     )}
                   </button>
                 </li>
@@ -240,14 +256,21 @@ export default function NotesApp() {
               )}
               {selectedId && (
                 <button
-                type='button'
-                  onClick={() => handlePin(selectedId, notes.find(n => n._id === selectedId))}
-disabled={saving}
-
-className="border border-line bg-transparent px-5 py-2.5 font-medium
- text-ink transition hover:bg-line hover:rounded-md"
->
-                {notes.find(n => n._id === selectedId).pinned === true ? "Unpin" : "Pin"}
+                  type="button"
+                  onClick={() =>
+                    handlePin(
+                      selectedId,
+                      notes.find((n) => n._id === selectedId)
+                    )
+                  }
+                  disabled={saving || !notes.find((n) => n._id === selectedId)}
+                  className={`px-5 py-2.5 font-medium transition disabled:cursor-not-allowed disabled:opacity-60 ${
+                    notes.find((n) => n._id === selectedId)?.pinned
+                      ? 'border border-accent bg-accent/10 text-accent-dark hover:bg-accent/15'
+                      : 'border border-line bg-transparent text-ink hover:bg-line/60'
+                  }`}
+                >
+                  {notes.find((n) => n._id === selectedId)?.pinned ? 'Unpin note' : 'Pin note'}
                 </button>
               )}
             </div>
